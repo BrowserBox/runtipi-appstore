@@ -1,0 +1,22 @@
+version: "3.7"
+services:
+  browserbox:
+    image: ghcr.io/browserbox/browserbox:21.0.3
+    container_name: browserbox
+    restart: unless-stopped
+    shm_size: 1gb
+    cap_add:
+      - SYS_NICE
+    stop_grace_period: 5m
+    ports:
+      - ${APP_PORT:-8888}:8080
+    environment:
+      - LICENSE_KEY=${BBX_LICENSE_KEY}
+      - BBX_TEST_AGREEMENT=true
+      - PORT=8080
+      - BBX_SERVICE_HOSTS={"main":"${BBX_HOST_MAIN}","audio":"${BBX_HOST_AUDIO}","docs":"${BBX_HOST_DOCS}","devtools":"${BBX_HOST_DEVTOOLS}"}
+      - LOGIN_TOKEN=${BBX_LOGIN_TOKEN}
+    volumes:
+      - ${APP_DATA_DIR}/home:/home/bbuser
+    networks:
+      - tipi_main_network

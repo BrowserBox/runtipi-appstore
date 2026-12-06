@@ -1,0 +1,72 @@
+{
+  "$schema": "../app-info-schema.json",
+  "id": "browserbox",
+  "available": true,
+  "port": 8888,
+  "exposable": true,
+  "https": false,
+  "dynamic_config": true,
+  "name": "BrowserBox (BYOL)",
+  "version": "21.0.3",
+  "tipi_version": 1,
+  "min_tipi_version": "4.5.0",
+  "categories": ["security", "utilities"],
+  "short_desc": "Commercial remote browser isolation (bring your own license).",
+  "description": "BrowserBox is commercial remote browser isolation software (not open source). This package runs ghcr.io/browserbox/browserbox:21.0.3 and requires your own BrowserBox license key (BYOL), four distinct HTTPS hostnames, and at least 4 GB RAM. Get a license or evaluation at https://browserbox.io/go/cat-runtipi?to=evaluate",
+  "author": "DOSAYGO",
+  "source": "https://github.com/browserbox/BrowserBox",
+  "website": "https://browserbox.io/go/cat-runtipi?to=evaluate",
+  "supported_architectures": ["amd64", "arm64"],
+  "created_at": 1796515200000,
+  "updated_at": 1796515200000,
+  "form_fields": [
+    {
+      "type": "password",
+      "label": "BrowserBox License Key (BYOL)",
+      "required": true,
+      "hint": "Commercial software, not open source. Get a key or evaluation at https://browserbox.io/go/cat-runtipi?to=evaluate",
+      "regex": "^[A-Z0-9]{4}(-[A-Z0-9]{4}){7}$",
+      "pattern_error": "License key must be eight groups of four uppercase letters or digits separated by hyphens.",
+      "env_variable": "BBX_LICENSE_KEY"
+    },
+    {
+      "type": "fqdn",
+      "label": "Main Browser Hostname",
+      "required": true,
+      "placeholder": "browser.example.com",
+      "hint": "HTTPS hostname for the main BrowserBox UI.",
+      "env_variable": "BBX_HOST_MAIN"
+    },
+    {
+      "type": "fqdn",
+      "label": "Audio Hostname",
+      "required": true,
+      "placeholder": "audio.example.com",
+      "hint": "Second distinct HTTPS hostname for BrowserBox audio.",
+      "env_variable": "BBX_HOST_AUDIO"
+    },
+    {
+      "type": "fqdn",
+      "label": "Documents Hostname",
+      "required": true,
+      "placeholder": "docs.example.com",
+      "hint": "Third distinct HTTPS hostname for BrowserBox documents.",
+      "env_variable": "BBX_HOST_DOCS"
+    },
+    {
+      "type": "fqdn",
+      "label": "DevTools Hostname",
+      "required": true,
+      "placeholder": "devtools.example.com",
+      "hint": "Fourth distinct HTTPS hostname for BrowserBox DevTools.",
+      "env_variable": "BBX_HOST_DEVTOOLS"
+    },
+    {
+      "type": "random",
+      "label": "Login Token",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "BBX_LOGIN_TOKEN"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/dynamic-compose.json",
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "browserbox",
+      "image": "ghcr.io/browserbox/browserbox:21.0.3",
+      "isMain": true,
+      "internalPort": 8080,
+      "shmSize": "1gb",
+      "capAdd": ["SYS_NICE"],
+      "stopGracePeriod": "5m",
+      "environment": [
+        {
+          "key": "LICENSE_KEY",
+          "value": "${BBX_LICENSE_KEY}"
+        },
+        {
+          "key": "BBX_TEST_AGREEMENT",
+          "value": "true"
+        },
+        {
+          "key": "PORT",
+          "value": "8080"
+        },
+        {
+          "key": "BBX_SERVICE_HOSTS",
+          "value": "{\"main\":\"${BBX_HOST_MAIN}\",\"audio\":\"${BBX_HOST_AUDIO}\",\"docs\":\"${BBX_HOST_DOCS}\",\"devtools\":\"${BBX_HOST_DEVTOOLS}\"}"
+        },
+        {
+          "key": "LOGIN_TOKEN",
+          "value": "${BBX_LOGIN_TOKEN}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/home",
+          "containerPath": "/home/bbuser"
+        }
+      ]
+    }
+  ]
+}
