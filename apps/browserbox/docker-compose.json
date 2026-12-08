@@ -4,7 +4,7 @@
   "services": [
     {
       "name": "browserbox",
-      "image": "ghcr.io/browserbox/browserbox:21.0.3",
+      "image": "ghcr.io/browserbox/browserbox:21.1.0",
       "isMain": true,
       "internalPort": 8080,
       "shmSize": "1gb",

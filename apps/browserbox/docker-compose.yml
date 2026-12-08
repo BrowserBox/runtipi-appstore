@@ -1,7 +1,7 @@
 version: "3.7"
 services:
   browserbox:
-    image: ghcr.io/browserbox/browserbox:21.0.3
+    image: ghcr.io/browserbox/browserbox:21.1.0
     container_name: browserbox
     restart: unless-stopped
     shm_size: 1gb
