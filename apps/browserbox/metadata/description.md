@@ -7,7 +7,7 @@ BrowserBox is commercial remote browser isolation software (not open source). Th
 - Evaluation options: 14-day free evaluation for validated organizations, or a paid 7-day evaluation.
 - Commercial license: starts at $119/seat/year with no 25-seat minimum.
 - Non-Commercial license: $49/seat/year with a 25-seat minimum ($1,225/year).
-- Request an evaluation or buy a license: https://browserbox.io/go/cat-runtipi?to=evaluate
+- Request an evaluation or buy a license: https://browserbox.io/go/cat-runtipi?to=truenas
 
 ### Required configuration and limits
 
