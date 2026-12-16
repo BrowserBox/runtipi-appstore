@@ -9,6 +9,7 @@
       "internalPort": 8080,
       "shmSize": "1gb",
       "capAdd": ["SYS_NICE"],
+      "securityOpt": ["seccomp=./chrome-seccomp.json"],
       "stopGracePeriod": "5m",
       "environment": [
         {

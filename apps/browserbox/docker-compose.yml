@@ -7,6 +7,8 @@ services:
     shm_size: 1gb
     cap_add:
       - SYS_NICE
+    security_opt:
+      - seccomp=./chrome-seccomp.json
     stop_grace_period: 5m
     ports:
       - ${APP_PORT:-8888}:8080
