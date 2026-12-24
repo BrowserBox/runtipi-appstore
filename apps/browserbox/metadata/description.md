@@ -1,6 +1,6 @@
 ## BrowserBox (BYOL)
 
-BrowserBox is commercial remote browser isolation software (not open source). This Runtipi package runs the official container image (`ghcr.io/browserbox/browserbox:21.1.11`, multi-arch `amd64` and `arm64`, digest `sha256:a8633c583095c104ba36498c1e17426a00ee7c7f506d345ab1044e0bb7af812e`) and requires your own BrowserBox license key (bring your own license).
+BrowserBox is commercial remote browser isolation software (not open source). This Runtipi package runs the official container image (`ghcr.io/browserbox/browserbox:21.2.1`, multi-arch `amd64` and `arm64`, digest `sha256:385fa3a261f06fb613d2d774cbe0bdc605b26a5c57c99dfdc2b0bfe60dfb2108`) and requires your own BrowserBox license key (bring your own license).
 
 ### Licensing and evaluation
 
